@@ -187,6 +187,34 @@ export class Text extends Command {
 
 
 
+export class Bezier extends Command {
+	/**
+	 * @property {number}  controlX
+	 * @property {number}  controlY
+	 * @property {number}  endX
+	 * @property {number}  endY
+	 */
+	argument = {
+		controlX	: undefined,
+		controlY	: undefined,
+		endX 		: undefined,
+		endY 		: undefined,
+	};
+
+	/** @param {string} argumentString */
+	parseArguments(argumentString) {
+		const argArray = argumentString.split(/[, ]/);
+		this.argument.controlX	= Number.parseFloat(argArray[0]);
+		this.argument.controlY	= Number.parseFloat(argArray[1]);
+		this.argument.endX 		= Number.parseFloat(argArray[2]);
+		this.argument.endY 		= Number.parseFloat(argArray[4]);
+	}
+
+}/* Bezier */
+
+
+
+
 //
 //	Util
 //

@@ -14,14 +14,15 @@ export class Turtle {
 
 
 	commandMap = {
-		'bear'         : this.bear,
-		'left'         : this.left,
-		'right'        : this.right,
-		'move'         : this.move,
-		'xy'           : this.moveToXY,
-		'xyTurn'       : this.moveToXYandTurn,
-		'xyd'          : this.moveToXYD,
-		'origin'       : this.toOrigin,
+		'bear'			: this.bear,
+		'left'			: this.left,
+		'right'			: this.right,
+		'move'			: this.move,
+		'xy'			: this.moveToXY,
+		'xyTurn'		: this.moveToXYandTurn,
+		'xyd'			: this.moveToXYD,
+		'origin'		: this.toOrigin,
+		'bezier'		: this.bezier,
 		//'marker'       : this.marker,
 	};
 
@@ -87,17 +88,23 @@ export class Turtle {
 	}
 
 
-	/* bear
-	* @param {turtleCommand.bear} bearCommand
-	*/
+	/** bear
+	 * @param {turtleCommand.Bear} bearCommand
+	 */
 	bear(bearCommand) {
 		this.#position.bear(bearCommand.argument.bearingDegrees, bearCommand.argument.distance);
 	}/* bear */
 
 
-	/* @param {turtleCommand.bear} bearCommand */
+	/** left
+	 * @param {turtleCommand.Bear} bearCommand
+	 */
 	left(bearCommand)  { return this.bear(bearCommand) }
-	/* @param {turtleCommand.bear} bearCommand */
+
+
+	/** right
+	 * @param {turtleCommand.Bear} bearCommand
+	 */
 	right(bearCommand) { return this.bear(bearCommand) }
 
 
@@ -130,6 +137,17 @@ export class Turtle {
 	moveToXYD(positionCommand) {
 		//this.#position
 	}
+
+
+	/** bezier
+	 * @param {turtleCommand.Bezier} bezierCommand
+	 */
+	bezier(bezierCommand) {
+		this.#position.moveToXY(bezierCommand.argument.endX, bezierCommand.argument.endY);
+
+		//this.#position
+	}
+
 
 
 	//

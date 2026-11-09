@@ -154,6 +154,16 @@ export class SVGTurtle {
 	}
 
 
+	/** bezier
+	 *
+	 * @returns {string}
+	 */
+	static bezier(command) {
+		const result = `
+			<path d="M ${this.x},${this.svgY} Q ${controlX},${controlY} ${endX},${endY}"/>
+		`;
+		return result;
+	}/* bezier */
 
 
 
@@ -234,6 +244,10 @@ export class SVGTurtle {
 				case 'origin'       :
 					result =  SVGTurtle.getLine(this.previousCoordinates, this.currentCoordinates); break;
 
+				case 'bezier'	:
+					result = this.bezier(command);
+
+
 				default             :
 					console.warn(`[SVGTurtle] Unknown command: ${command}`);
 					result = `<!-- [SVGTurtle] Unknown command: ${command} -->`;
@@ -288,7 +302,6 @@ export class SVGTurtle {
 		const result = `<line x1="${point1.x}" y1="${-point1.y}" x2="${point2.x}" y2="${-point2.y}"/>`;
 		return result;
 	}
-
 
 
 
