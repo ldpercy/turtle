@@ -34,6 +34,12 @@ export class Turtle {
 		digits : 12,
 	};
 
+
+	/**
+	 * @param {string}			name
+	 * @param {space.Space}		space
+	 * @param {space.Position}	position
+	 */
 	constructor(
 			name,
 			space,
@@ -143,9 +149,11 @@ export class Turtle {
 	 * @param {turtleCommand.Bezier} bezierCommand
 	 */
 	bezier(bezierCommand) {
-		this.#position.moveToXY(bezierCommand.argument.endX, bezierCommand.argument.endY);
+		//this.#position.moveToXY(bezierCommand.argument.endX, bezierCommand.argument.endY);
+		this.#position.move(bezierCommand.argument.endX, bezierCommand.argument.endY);
+		this.#position.direction
 
-		//this.#position
+		const newDirection = this.#space.getAngleFrom(center, cartesian)
 	}
 
 

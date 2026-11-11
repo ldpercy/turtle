@@ -3,7 +3,7 @@ export default {
 	"name"			: "turtle",
 	"description"	: "A simple implementation of turtle graphics in JavaScript & SVG",
 	"repository"	: "https://github.com/ldpercy/turtle/",
-	"version"		: "v0.👚①",
+	"version"		: "v0.↶↷",
 	"date"			: "2026-10-25",
 	"status"		: "style followup",
 	"tag"			: ["html","css","svg","js","JSDoc"],

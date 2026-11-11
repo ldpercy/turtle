@@ -48,7 +48,7 @@ export class Command {
 	parseArguments(argumentString) {
 		// this.argument = argumentString.split(',');
 		// this.argument.map(
-		// 	(element) => { return Number.parseFloat(element); }
+		//	(element) => { return Number.parseFloat(element); }
 		// );
 	}/* parseArguments */
 
@@ -197,17 +197,19 @@ export class Bezier extends Command {
 	argument = {
 		controlX	: undefined,
 		controlY	: undefined,
-		endX 		: undefined,
-		endY 		: undefined,
+		endX		: undefined,
+		endY		: undefined,
 	};
 
 	/** @param {string} argumentString */
 	parseArguments(argumentString) {
+		//console.log(argumentString);
 		const argArray = argumentString.split(/[, ]/);
 		this.argument.controlX	= Number.parseFloat(argArray[0]);
 		this.argument.controlY	= Number.parseFloat(argArray[1]);
-		this.argument.endX 		= Number.parseFloat(argArray[2]);
-		this.argument.endY 		= Number.parseFloat(argArray[4]);
+		this.argument.endX		= Number.parseFloat(argArray[2]);
+		this.argument.endY		= Number.parseFloat(argArray[3]);
+		console.log(this.argument);
 	}
 
 }/* Bezier */
@@ -293,7 +295,7 @@ export function afterFirstWord(string) {
 
 function splitCommandString(commandString) {
 	const result = {
-		name      : undefined,
+		name	: undefined,
 		arguments : undefined,
 	}
 
@@ -311,17 +313,18 @@ function splitCommandString(commandString) {
 
 
 export const commandMap = {
-	'marker'       : Command,
-	'origin'       : Command,
-	'bear'         : Bear,
-	'left'         : Bear,
-	'right'        : Bear,
-	'move'         : Location,
-	'xy'           : Location,
-	'xyTurn'       : Location,
-	'xyd'          : Position,
-	'rect'         : Rectangle,
-	'ellipse'      : Rectangle,
-	'circle'       : Radius,
-	'text'         : Text,
+	'marker'	: Command,
+	'origin'	: Command,
+	'bear'		: Bear,
+	'left'		: Bear,
+	'right'		: Bear,
+	'move'		: Location,
+	'xy'		: Location,
+	'xyTurn'	: Location,
+	'xyd'		: Position,
+	'rect'		: Rectangle,
+	'ellipse'	: Rectangle,
+	'circle'	: Radius,
+	'text'		: Text,
+	'bezier'	: Bezier,
 };

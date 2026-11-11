@@ -155,12 +155,15 @@ export class SVGTurtle {
 
 
 	/** bezier
-	 *
+	 * @param {turtleCommand.Bezier} bezierCommand
 	 * @returns {string}
 	 */
-	static bezier(command) {
+	bezier(bezierCommand) {
+		console.log(bezierCommand);
+		const d = `M ${this.x},${this.svgY} Q ${bezierCommand.argument.controlX},${-bezierCommand.argument.controlY} ${bezierCommand.argument.endX},${-bezierCommand.argument.endY}`;
+
 		const result = `
-			<path d="M ${this.x},${this.svgY} Q ${controlX},${controlY} ${endX},${endY}"/>
+			<path d="${d}"/>
 		`;
 		return result;
 	}/* bezier */
@@ -227,28 +230,28 @@ export class SVGTurtle {
 		if (command.draw) {
 			switch(command.name) {
 				// presentation only commands
-				case 'circle'       : result = this.circle(command.argument.radius); break;
-				case 'rect'         : result = this.rect(command.argument.width, command.argument.height); break;
-				case 'ellipse'      : result = this.ellipse(command.argument.width, command.argument.height); break;
-				case 'text'         : result = this.text(command.argument.text); break;
-				case 'marker'       : result = this.marker(); break;
+				case 'circle'	: result = this.circle(command.argument.radius); break;
+				case 'rect'		: result = this.rect(command.argument.width, command.argument.height); break;
+				case 'ellipse'	: result = this.ellipse(command.argument.width, command.argument.height); break;
+				case 'text'		: result = this.text(command.argument.text); break;
+				case 'marker'	: result = this.marker(); break;
 
 				// turtle movement commands
-				case 'move'         :
-				case 'left'         :
-				case 'right'        :
-				case 'bear'         :
-				case 'xy'           :
-				//case 'xyd'          :
-				case 'xyTurn'       :
-				case 'origin'       :
-					result =  SVGTurtle.getLine(this.previousCoordinates, this.currentCoordinates); break;
+				case 'move'		:
+				case 'left'		:
+				case 'right'	:
+				case 'bear'		:
+				case 'xy'		:
+				//case 'xyd'	:
+				case 'xyTurn'	:
+				case 'origin'	:
+					result		= SVGTurtle.getLine(this.previousCoordinates, this.currentCoordinates); break;
 
 				case 'bezier'	:
-					result = this.bezier(command);
+					result = this.bezier(command); break;
 
 
-				default             :
+				default :
 					console.warn(`[SVGTurtle] Unknown command: ${command}`);
 					result = `<!-- [SVGTurtle] Unknown command: ${command} -->`;
 					break;
