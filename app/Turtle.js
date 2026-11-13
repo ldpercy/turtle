@@ -153,7 +153,10 @@ export class Turtle {
 		this.#position.move(bezierCommand.argument.endX, bezierCommand.argument.endY);
 		this.#position.direction
 
-		const newDirection = this.#space.getAngleFrom(center, cartesian)
+		//const newDirection = this.#space.getAngleFrom(center, cartesian)
+
+
+		// this constitutes two position changes - a r
 	}
 
 
