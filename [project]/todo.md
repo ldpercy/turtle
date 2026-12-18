@@ -55,6 +55,7 @@ In Progress
 
 Done
 ----
+* project-data changes
 * Chromium's colour picker goes offscreen - should really be fixed by the vendor --- appears to be remedied at the moment
 * Use styles from html-common
 * `file`	A very basic (minimum-viable) save function

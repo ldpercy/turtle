@@ -121,6 +121,7 @@ More detail in the [project/](<./[project]/>) directory.
 
 ### Recently Completed
 
+* project-data update
 * Now using appinfo and panel styles from `html-common`
 * Convert to use `html-common` submodule
 * Command argument validation
@@ -130,6 +131,7 @@ More detail in the [project/](<./[project]/>) directory.
 
 ### Currently working on
 
+* bezier curve commands
 * Adding JSDoc type annotations
 * Figuring out position maths
 * Page/space customisation (dimensions/coordinates/precision)

@@ -17,7 +17,7 @@ import { ui } from './html-ui.js';
 class TurtleApp extends HTMLApp {
 
 	appName			= 'turtle';
-	appVersion		= 'v📽🖺';
+	appVersion		= 'v0.15.0';
 	projectColour	= 'teal';
 	appInfo = [`%c
 		Turtle ${this.appVersion} by ldpercy
