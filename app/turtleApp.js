@@ -17,15 +17,14 @@ import { ui } from './html-ui.js';
 class TurtleApp extends HTMLApp {
 
 	appName			= 'turtle';
-	appVersion		= 'v0.14.0';
-	projectColour	= 'lightseagreen';
+	appVersion		= 'v0.15.0';
+	projectColour	= 'teal';
 	appInfo = [`%c
 		Turtle ${this.appVersion} by ldpercy
 		https://github.com/ldpercy/year-clock/releases/tag/${this.appVersion}
 		`.replace(/\n\t/g,'\n'),
 		`color: light-dark(hsl(from ${this.projectColour} h s 30), hsl(from ${this.projectColour} h s 70));`,
 	];
-
 
 
 	/** @type {object} */
